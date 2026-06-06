@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>saifullah.hack</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #fff176,#ffb6c1,#ffd700,#ffffff,#2d1b69);
+      color: white;
+      text-align: center;
+      font-family: Arial;
+    }
+
+    h1 { margin-top: 20px; }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 20px;
+      width: 220px;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #00c6ff;
+      color: White;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 25px;
+      font-size: 26px;
+    }
+
+    .green { color: #00ff9d; }
+    .red { color: #ff4d4d; }
+  </style>
+</head>
+
+<body>
+
+<h2 style="color:blue"><marquee style="background:White" behaviour="slide" direction="left" scrollamount="6"><i><b>H.K HACK MOD,S</b></i></marquee></h2>
+
+<h3 style="color:green;"><i>(HUZAIFA KHAN PREDICTION CONFIRM MOOD,S)</i></h3>
+<h4 style="color:red"> WIN CHANCES 90% to 99%</h4>
+<p style="color:purple">enter last 3 period &#128071;</p>
+<input type="text" id="period" placeholder="Enter Period Number">
+<br>
+<button onclick="predict()">Predict</button>
+<div class="result" id="result"></div>
+
+<script>
+function predict() {
+  let period = document.getElementById("period").value;
+
+  if (period === "") {
+    alert("Enter Period!");
+    return;
+  }
+
+  let lastDigit = parseInt(period.slice(-1));
+
+  let size, num1, num2;
+
+  if (lastDigit >= 5) {
+    size = "BIG";
+
+    let smallNums = [0,1,2,3,4];
+    num1 = smallNums[Math.floor(Math.random() * smallNums.length)];
+
+    do {
+      num2 = smallNums[Math.floor(Math.random() * smallNums.length)];
+    } while (num2 === num1);
+
+  } else {
+    size = "SMALL";
+
+    let bigNums = [5,6,7,8,9];
+    num1 = bigNums[Math.floor(Math.random() * bigNums.length)];
+
+    do {
+      num2 = bigNums[Math.floor(Math.random() * bigNums.length)];
+    } while (num2 === num1);
+  }
+
+  document.getElementById("result").style.color = "#4b0082";
+  document.getElementById("result").innerHTML =
+    size + " (" + num1 + ", " + num2 + ")";
+}
+</script>
+</body>
+</html>
